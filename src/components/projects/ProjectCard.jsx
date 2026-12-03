@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Badge } from '../ui/Badge';
-import { Github, ExternalLink, ArrowRight, Code } from 'lucide-react';
+import { Github, ExternalLink, ArrowRight } from 'lucide-react';
 
 export const ProjectCard = ({ project }) => {
   const { id, title, shortDescription, category, technologies, image, github, liveDemo, status } = project;
@@ -58,7 +58,7 @@ export const ProjectCard = ({ project }) => {
       </div>
 
       {/* Card Footer Actions */}
-      <div className="px-6 pb-6 pt-2 flex items-center justify-between gap-3 border-t border-slate-100 dark:border-slate-800/50 mt-2">
+      <div className="px-6 pb-6 pt-3 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 dark:border-slate-800/50 mt-2">
         <Link
           to={`/projects/${id}`}
           className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-600 dark:text-brand-400 hover:text-brand-700 dark:hover:text-brand-300 group/link"
@@ -80,17 +80,29 @@ export const ProjectCard = ({ project }) => {
               <Github className="w-4 h-4" />
             </a>
           )}
-          {liveDemo && (
+          {liveDemo ? (
             <a
               href={liveDemo}
               target="_blank"
               rel="noopener noreferrer"
-              className="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:text-brand-500 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors"
-              aria-label={`Open ${title} live demo`}
-              title="Live Demo"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-white bg-gradient-to-r from-brand-600 to-brand-accent hover:from-brand-700 hover:to-indigo-700 shadow-sm shadow-brand-500/20 active:scale-95 transition-all"
+              aria-label={`Open ${title} live view`}
+              title="Live View"
             >
-              <ExternalLink className="w-4 h-4" />
+              <ExternalLink className="w-3.5 h-3.5" />
+              <span>Live View</span>
             </a>
+          ) : (
+            <button
+              type="button"
+              disabled
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800/70 text-slate-400 dark:text-slate-500 border border-slate-200 dark:border-slate-700/60 cursor-not-allowed"
+              aria-label={`${title} live view coming soon`}
+              title="Live demo not deployed yet"
+            >
+              <ExternalLink className="w-3.5 h-3.5" />
+              <span>Live View</span>
+            </button>
           )}
         </div>
       </div>
